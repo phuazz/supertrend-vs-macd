@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Backtest Report">
+<meta name="format-detection" content="telephone=no">
 <title>Supertrend Entry Comparison — Backtest Report</title>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +48,8 @@ code,.mono{font-family:'IBM Plex Mono',monospace}
 .pg{max-width:1400px;margin:0 auto;padding:20px 28px 50px}
 .gr{display:grid;gap:12px;margin-bottom:14px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
-@media(max-width:900px){.g2,.g3,.g4,.g5,.g6{grid-template-columns:1fr}}
+@media(max-width:900px){.g2,.g3,.g4,.g5,.g6{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.g2,.g3,.g4,.g5,.g6{grid-template-columns:1fr}}
 
 .c{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:14px 16px;transition:border-color .15s;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .c:hover{border-color:var(--bh)}
@@ -93,6 +98,97 @@ table.tbl tr:hover td{background:rgba(37,99,235,.02)}
 .fs-n{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;color:var(--ba)}
 .fs-t{font-size:12px;font-weight:700;margin-bottom:3px;color:var(--t1)}
 .fs-d{font-size:11px;color:var(--t2);line-height:1.5}
+
+/* ── iOS SAFARI & MOBILE OPTIMIZATIONS ── */
+/* Safe area insets for notched iPhones */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.mh{padding-top:calc(26px + env(safe-area-inset-top))}
+
+/* Touch targets: minimum 44px per Apple HIG */
+.t{padding:14px 16px;min-height:44px;-webkit-tap-highlight-color:transparent}
+.btn{min-height:44px;min-width:44px;padding:8px 14px;-webkit-tap-highlight-color:transparent}
+
+/* Prevent iOS double-tap zoom */
+*{touch-action:manipulation}
+
+/* Smooth scrolling for iOS */
+.sy{-webkit-overflow-scrolling:touch}
+.tb-in{-webkit-overflow-scrolling:touch}
+
+/* Prevent text size adjustment on orientation change */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* iOS scroll bounce fix on sticky header */
+.tb{-webkit-backdrop-filter:blur(12px)}
+
+@media(max-width:768px){
+  /* ── MASTHEAD ── */
+  .mh{padding:16px 14px 14px}
+  .mh-in{flex-direction:column;align-items:flex-start;gap:10px}
+  .mh h1{font-size:18px;line-height:1.3}
+  .mh .sub{font-size:10px;line-height:1.5}
+  .ks{gap:16px;width:100%}
+  .ks .kv{font-size:14px}
+  .ks .kl{font-size:9px}
+
+  /* ── TABS: scrollable horizontal ── */
+  .tb-in{padding:0 10px;gap:0;scroll-snap-type:x mandatory}
+  .t{padding:12px 14px;font-size:12px;white-space:nowrap;scroll-snap-align:start;flex-shrink:0}
+
+  /* ── PAGE CONTENT ── */
+  .pg{padding:12px 10px 40px}
+  .gr{gap:8px;margin-bottom:10px}
+
+  /* ── CARDS ── */
+  .c{padding:10px 12px;border-radius:6px}
+  .cv{font-size:17px}
+  .cl{font-size:9px}
+  .cb{padding:12px;margin-bottom:10px}
+
+  /* ── CHART CONTAINERS: taller on mobile for readability ── */
+  #ch-eq{height:280px !important}
+  #ch-dd-cmp,#ch-roll-cmp{height:220px !important}
+  #ch-inst-bar{height:280px !important}
+  #ch-entry-lag,#ch-mae{height:200px !important}
+  #ex-price-chart{height:260px !important}
+  #ex-pnl-chart{height:180px !important}
+
+  /* ── TABLES: horizontal scroll wrapper ── */
+  table.tbl{font-size:11px;min-width:600px}
+  table.tbl th{padding:6px 7px;font-size:10px;position:static}
+  table.tbl td{padding:6px 7px}
+  .cb:has(table.tbl){overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* ── STRATEGY LEGEND PILLS ── */
+  .sl{font-size:10px;padding:3px 8px}
+
+  /* ── FLOW STEPS ── */
+  .flow{flex-direction:column}
+  .fs{margin-right:0;margin-bottom:10px}
+  .fs::after{display:none}
+
+  /* ── EXPLORER CONTROLS ── */
+  #ex-strat-btns,#ex-etf-btns{flex-wrap:wrap}
+  #ex-etf-btns .btn{padding:6px 8px;font-size:9px;min-height:36px;min-width:36px}
+
+  /* ── INFO BOXES ── */
+  .ib{padding:10px 12px;font-size:12px}
+
+  /* ── SECTION HEADERS ── */
+  .sec{font-size:14px;margin:16px 0 8px}
+
+  /* ── BADGES ── */
+  .bdg{font-size:9px;padding:2px 6px}
+}
+
+/* Extra small phones (iPhone SE, etc.) */
+@media(max-width:375px){
+  .mh h1{font-size:16px}
+  .cv{font-size:15px}
+  .t{padding:12px 10px;font-size:11px}
+  .ks .kv{font-size:13px}
+  table.tbl{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -556,8 +652,12 @@ function stratStats(s){
 const stats={A:stratStats('A'),B:stratStats('B'),C:stratStats('C')};
 const fmt=n=>n>=1e6?`$${(n/1e6).toFixed(2)}M`:n>=1e3?`$${(n/1e3).toFixed(0)}K`:`$${n.toFixed(0)}`;
 const fP=n=>`${n>=0?'+':''}${n.toFixed(2)}%`;
-const pL=(x={})=>Object.assign({paper_bgcolor:'#ffffff',plot_bgcolor:'#ffffff',font:{color:'#555b6e',family:'Source Sans 3',size:12},margin:{l:56,r:14,t:6,b:34},xaxis:{gridcolor:'#eef0f3',showgrid:true,zeroline:false,linecolor:'#e2e5e9'},yaxis:{gridcolor:'#eef0f3',showgrid:true,zeroline:false,linecolor:'#e2e5e9'},hovermode:'x unified',showlegend:true,legend:{x:.01,y:.98,bgcolor:'rgba(255,255,255,.8)',font:{size:10}}},x);
-const pC={responsive:true,displayModeBar:false};
+const pL=(x={})=>{
+  const isMobile=window.innerWidth<=768;
+  const base={paper_bgcolor:'#ffffff',plot_bgcolor:'#ffffff',font:{color:'#555b6e',family:'Source Sans 3',size:isMobile?10:12},margin:{l:isMobile?42:56,r:isMobile?8:14,t:6,b:isMobile?28:34},xaxis:{gridcolor:'#eef0f3',showgrid:true,zeroline:false,linecolor:'#e2e5e9'},yaxis:{gridcolor:'#eef0f3',showgrid:true,zeroline:false,linecolor:'#e2e5e9'},hovermode:isMobile?'closest':'x unified',showlegend:true,legend:{x:.01,y:.98,bgcolor:'rgba(255,255,255,.8)',font:{size:isMobile?9:10}}};
+  return Object.assign(base,x);
+};
+const pC={responsive:true,displayModeBar:false,scrollZoom:false};
 
 // ═══════════════════════════════════════════════════════════════════
 // TABS
@@ -787,6 +887,18 @@ function init(){
   initAttribution();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+
+// Resize all Plotly charts on orientation change (iOS Safari)
+let resizeTimer;
+window.addEventListener('orientationchange',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    window.dispatchEvent(new Event('resize'));
+    document.querySelectorAll('[id^="ch-"],[id^="ex-"]').forEach(el=>{
+      if(el.data)Plotly.Plots.resize(el);
+    });
+  },300);
+});
 </script>
 </body>
 </html>
